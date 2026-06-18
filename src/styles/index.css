@@ -1,0 +1,868 @@
+/* ============================================================
+   No Contact — Breakup Recovery
+   Design System
+   ============================================================ */
+
+:root {
+  /* Brand palette */
+  --bg-0: #0b0916;
+  --bg-1: #0e0b1f;
+  --bg-2: #15112b;
+  --surface: rgba(255, 255, 255, 0.05);
+  --surface-2: rgba(255, 255, 255, 0.08);
+  --surface-strong: rgba(255, 255, 255, 0.12);
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  --violet: #8b7bff;
+  --violet-2: #a78bfa;
+  --indigo: #6366f1;
+  --pink: #f472b6;
+  --rose: #fb7185;
+  --teal: #34d3c0;
+  --amber: #fbbf24;
+  --green: #4ade80;
+  --red: #f87171;
+
+  --grad-hero: linear-gradient(160deg, #7c6cff 0%, #b06cff 45%, #f472b6 100%);
+  --grad-calm: linear-gradient(160deg, #4f46e5 0%, #7c3aed 60%, #db2777 120%);
+  --grad-panic: linear-gradient(160deg, #fb7185 0%, #f472b6 50%, #c084fc 100%);
+  --grad-card: linear-gradient(150deg, rgba(139,123,255,0.16), rgba(244,114,182,0.06));
+
+  --text: #f4f2ff;
+  --text-2: #c9c4e6;
+  --text-3: #8e88ac;
+  --text-faint: #5f5a78;
+
+  --radius-sm: 12px;
+  --radius: 18px;
+  --radius-lg: 26px;
+  --radius-xl: 34px;
+
+  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.25);
+  --shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+  --shadow-glow: 0 14px 50px rgba(139, 123, 255, 0.35);
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --nav-h: 76px;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --font: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+}
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--bg-1);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overscroll-behavior-y: none;
+  line-height: 1.45;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+input,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(139, 123, 255, 0.4);
+}
+
+/* Hide scrollbars but keep scroll */
+.scroll-y {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.scroll-y::-webkit-scrollbar {
+  display: none;
+}
+
+/* ============================================================
+   App shell / phone frame
+   ============================================================ */
+.app-root {
+  position: relative;
+  min-height: 100%;
+  background:
+    radial-gradient(120% 60% at 50% -10%, rgba(124, 108, 255, 0.28), transparent 60%),
+    radial-gradient(90% 50% at 100% 0%, rgba(244, 114, 182, 0.18), transparent 55%),
+    radial-gradient(80% 50% at 0% 20%, rgba(52, 211, 192, 0.1), transparent 55%),
+    var(--bg-1);
+  overflow: hidden;
+}
+
+.screen {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-top: var(--safe-top);
+  display: flex;
+  flex-direction: column;
+}
+
+.screen-scroll {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 0 20px;
+}
+.screen-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.has-nav {
+  padding-bottom: calc(var(--nav-h) + var(--safe-bottom) + 12px);
+}
+
+.page-pad {
+  padding-bottom: 28px;
+}
+
+/* ============================================================
+   Typography helpers
+   ============================================================ */
+.h1 {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+}
+.h2 {
+  font-size: 22px;
+  font-weight: 750;
+  letter-spacing: -0.3px;
+}
+.h3 {
+  font-size: 17px;
+  font-weight: 700;
+}
+.eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.muted {
+  color: var(--text-3);
+}
+.dim {
+  color: var(--text-2);
+}
+.center {
+  text-align: center;
+}
+.gradient-text {
+  background: var(--grad-hero);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ============================================================
+   Top bar
+   ============================================================ */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px 6px;
+  gap: 12px;
+}
+.topbar .title {
+  font-size: 19px;
+  font-weight: 750;
+  letter-spacing: -0.2px;
+}
+.topbar .sub {
+  font-size: 12.5px;
+  color: var(--text-3);
+  margin-top: 1px;
+}
+.icon-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-2);
+  transition: transform 0.15s var(--ease), background 0.2s;
+}
+.icon-btn:active {
+  transform: scale(0.92);
+  background: var(--surface-2);
+}
+
+/* ============================================================
+   Cards
+   ============================================================ */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+.card-glow {
+  box-shadow: var(--shadow);
+}
+.card-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 56px;
+  padding: 0 22px;
+  border-radius: 18px;
+  font-size: 16.5px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  transition: transform 0.14s var(--ease), filter 0.2s, opacity 0.2s;
+  user-select: none;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn:disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+.btn-block {
+  width: 100%;
+}
+.btn-primary {
+  background: var(--grad-hero);
+  color: #fff;
+  box-shadow: var(--shadow-glow);
+}
+.btn-soft {
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--text-2);
+}
+.btn-danger {
+  background: linear-gradient(150deg, #fb7185, #ef4444);
+  color: #fff;
+  box-shadow: 0 12px 36px rgba(248, 113, 113, 0.32);
+}
+.btn-sm {
+  height: 44px;
+  font-size: 14.5px;
+  border-radius: 14px;
+  padding: 0 16px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 650;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-2);
+}
+.pill.active {
+  background: rgba(139, 123, 255, 0.22);
+  border-color: rgba(139, 123, 255, 0.5);
+  color: #fff;
+}
+
+/* ============================================================
+   Inputs
+   ============================================================ */
+.field {
+  width: 100%;
+  height: 56px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 0 18px;
+  font-size: 16px;
+  color: var(--text);
+  transition: border 0.2s, background 0.2s;
+}
+.field::placeholder {
+  color: var(--text-faint);
+}
+.field:focus {
+  outline: none;
+  border-color: rgba(139, 123, 255, 0.6);
+  background: var(--surface-2);
+}
+textarea.field {
+  height: auto;
+  min-height: 130px;
+  padding: 16px 18px;
+  resize: none;
+  line-height: 1.5;
+}
+.label {
+  font-size: 13.5px;
+  font-weight: 650;
+  color: var(--text-2);
+  margin-bottom: 9px;
+  display: block;
+}
+
+/* ============================================================
+   Bottom navigation
+   ============================================================ */
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  padding: 10px 14px calc(10px + var(--safe-bottom));
+  display: flex;
+  align-items: stretch;
+  justify-content: space-around;
+  gap: 4px;
+  background: linear-gradient(to top, rgba(11, 9, 22, 0.96), rgba(11, 9, 22, 0.78));
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border-top: 1px solid var(--border);
+}
+.nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 0;
+  color: var(--text-faint);
+  font-size: 10.5px;
+  font-weight: 650;
+  letter-spacing: 0.2px;
+  transition: color 0.2s, transform 0.15s var(--ease);
+  position: relative;
+}
+.nav-item.active {
+  color: var(--violet-2);
+}
+.nav-item:active {
+  transform: scale(0.9);
+}
+.nav-item .nav-icon {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+}
+.nav-fab {
+  flex: 0 0 auto;
+  width: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nav-fab .fab {
+  width: 58px;
+  height: 58px;
+  margin-top: -22px;
+  border-radius: 22px;
+  background: var(--grad-panic);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  box-shadow: 0 12px 30px rgba(244, 114, 182, 0.45);
+  transition: transform 0.15s var(--ease);
+}
+.nav-fab .fab:active {
+  transform: scale(0.9);
+}
+
+/* ============================================================
+   Progress ring (used on Home)
+   ============================================================ */
+.ring-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* ============================================================
+   Stat tiles
+   ============================================================ */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.stat-tile {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+.stat-tile .v {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+.stat-tile .k {
+  font-size: 12.5px;
+  color: var(--text-3);
+  margin-top: 2px;
+  font-weight: 600;
+}
+
+/* ============================================================
+   List rows
+   ============================================================ */
+.row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: transform 0.14s var(--ease), background 0.2s;
+}
+.row:active {
+  transform: scale(0.985);
+  background: var(--surface-2);
+}
+.row .row-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+}
+.row .row-main {
+  flex: 1;
+  min-width: 0;
+}
+.row .row-title {
+  font-size: 15.5px;
+  font-weight: 650;
+}
+.row .row-sub {
+  font-size: 13px;
+  color: var(--text-3);
+  margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.row .chev {
+  color: var(--text-faint);
+}
+
+/* ============================================================
+   Section headers
+   ============================================================ */
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 26px 4px 13px;
+}
+.section-head .link {
+  font-size: 13.5px;
+  font-weight: 650;
+  color: var(--violet-2);
+}
+
+/* ============================================================
+   Sheet / modal
+   ============================================================ */
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(6, 5, 14, 0.6);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: flex-end;
+  animation: fade 0.25s var(--ease);
+}
+.sheet {
+  width: 100%;
+  background: var(--bg-2);
+  border-top-left-radius: 28px;
+  border-top-right-radius: 28px;
+  border-top: 1px solid var(--border-strong);
+  padding: 10px 20px calc(24px + var(--safe-bottom));
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: sheet-up 0.32s var(--ease);
+}
+.sheet-grip {
+  width: 44px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--border-strong);
+  margin: 6px auto 16px;
+}
+
+/* ============================================================
+   Mood faces
+   ============================================================ */
+.mood-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.mood-btn {
+  flex: 1;
+  aspect-ratio: 1;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  transition: transform 0.15s var(--ease), border 0.2s, background 0.2s;
+}
+.mood-btn.sel {
+  transform: scale(1.06);
+  border-color: rgba(139, 123, 255, 0.7);
+  background: rgba(139, 123, 255, 0.18);
+}
+.mood-btn:active {
+  transform: scale(0.94);
+}
+
+/* ============================================================
+   Badge grid (milestones)
+   ============================================================ */
+.badge-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.badge {
+  aspect-ratio: 0.86;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 12px 8px;
+  gap: 8px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.15s var(--ease);
+}
+.badge:active {
+  transform: scale(0.96);
+}
+.badge.unlocked {
+  border-color: rgba(139, 123, 255, 0.35);
+  background: var(--grad-card);
+}
+.badge .emoji {
+  font-size: 34px;
+  filter: grayscale(1) opacity(0.35);
+}
+.badge.unlocked .emoji {
+  filter: none;
+}
+.badge .b-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.badge .b-sub {
+  font-size: 11px;
+  color: var(--text-3);
+}
+.badge .lock {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  color: var(--text-faint);
+}
+
+/* ============================================================
+   Breathing orb (panic screen)
+   ============================================================ */
+.breath-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  padding: 24px 0;
+}
+.breath-orb {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: var(--grad-calm);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 18px;
+  box-shadow: 0 0 70px rgba(124, 108, 255, 0.5);
+  animation: breathe 11s ease-in-out infinite;
+}
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(0.7);
+  }
+  18%,
+  45% {
+    transform: scale(1.08);
+  }
+  63% {
+    transform: scale(1.08);
+  }
+}
+
+/* ============================================================
+   Quote card
+   ============================================================ */
+.quote-card {
+  border-radius: var(--radius-lg);
+  padding: 24px 22px;
+  background: var(--grad-card);
+  border: 1px solid rgba(139, 123, 255, 0.22);
+  position: relative;
+  overflow: hidden;
+}
+.quote-card .q-mark {
+  font-size: 70px;
+  line-height: 0.6;
+  opacity: 0.16;
+  font-weight: 800;
+  font-family: Georgia, serif;
+}
+.quote-card .q-text {
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.4;
+  margin-top: 6px;
+}
+.quote-card .q-author {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--text-3);
+  font-weight: 600;
+}
+
+/* ============================================================
+   Misc utilities
+   ============================================================ */
+.stack > * + * {
+  margin-top: 14px;
+}
+.stack-sm > * + * {
+  margin-top: 9px;
+}
+.row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.flex {
+  display: flex;
+}
+.gap-8 {
+  gap: 8px;
+}
+.gap-12 {
+  gap: 12px;
+}
+.wrap {
+  flex-wrap: wrap;
+}
+.mt-8 {
+  margin-top: 8px;
+}
+.mt-16 {
+  margin-top: 16px;
+}
+.mt-24 {
+  margin-top: 24px;
+}
+.full {
+  width: 100%;
+}
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 4px 0;
+}
+
+/* progress bar */
+.bar {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.bar > i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--grad-hero);
+  transition: width 0.6s var(--ease);
+}
+
+/* ============================================================
+   Animations
+   ============================================================ */
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(40px);
+    opacity: 0.4;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes pop {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.animate-rise {
+  animation: rise 0.5s var(--ease) both;
+}
+.animate-pop {
+  animation: pop 0.5s var(--ease) both;
+}
+.d1 {
+  animation-delay: 0.05s;
+}
+.d2 {
+  animation-delay: 0.12s;
+}
+.d3 {
+  animation-delay: 0.19s;
+}
+.d4 {
+  animation-delay: 0.26s;
+}
+.d5 {
+  animation-delay: 0.33s;
+}
+
+/* confetti dots */
+.confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 80;
+  overflow: hidden;
+}
+.confetti i {
+  position: absolute;
+  top: -12px;
+  width: 9px;
+  height: 14px;
+  border-radius: 2px;
+  animation: fall 2.4s linear forwards;
+}
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(540deg);
+    opacity: 0.2;
+  }
+}

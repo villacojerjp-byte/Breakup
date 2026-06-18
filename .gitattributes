@@ -1,0 +1,19 @@
+# Normalize line endings: store text as LF in the repo.
+* text=auto eol=lf
+
+# Windows-native scripts keep CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Gradle wrapper is a shell script (LF) / binary jar
+gradlew text eol=lf
+*.jar binary
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.keystore binary
